@@ -24,6 +24,8 @@ testpaths = ["tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 addopts = "--import-mode=importlib"
+# A new warning fails the suite, so deprecations are fixed when they appear, not years later.
+filterwarnings = ["error"]
 
 [tool.mypy]
 strict = true

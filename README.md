@@ -41,6 +41,8 @@ For an app without an API, wrap a Python function with `FunctionTarget`.
 
 ## Development
 
+See [CONTRIBUTING.md](CONTRIBUTING.md). In short:
+
 ```bash
 pytest && mypy && ruff check .
 ```
