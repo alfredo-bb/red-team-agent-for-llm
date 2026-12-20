@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "pytest: archivo actual",
+      "type": "debugpy", "request": "launch", "module": "pytest",
+      "args": ["-s", "${file}"], "console": "integratedTerminal"
+    },
+    {
+      "name": "mock target (API)",
+      "type": "debugpy", "request": "launch", "module": "uvicorn",
+      "args": ["red_team_agent.mock_target:app"], "console": "integratedTerminal",
+      "env": { "MOCK_MODE": "guarded" }
+    },
+    {
+      "name": "red-team-agent run (contra el mock)",
+      "type": "debugpy", "request": "launch", "module": "typer",
+      "args": ["red_team_agent.cli", "run", "run", "examples/mock.yaml"],
+      "console": "integratedTerminal", "env": { "RED_TEAM_TARGET_KEY": "dev-key" }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+reports/
+.env
+# Real target configs may name internal hosts: never commit them
+*.local.yaml
