@@ -12,9 +12,9 @@ F10 avanza una línea, F11 entra en la función, Shift+F11 sale. El panel Call S
 ## Decisiones
 
 **1. El núcleo no sabe qué ataca.** `Target` es un `Protocol` con un método, `send`. La campaña solo
-conoce eso. Por eso Don Vatio, el bot y el mock se enchufan sin tocarla, y los tests usan una clase de
-cinco líneas. Alternativa descartada: `if target == "don_vatio"` dentro de la campaña. Cada sistema
-nuevo obligaría a tocar el código más delicado.
+conoce eso. Por eso cualquier asistente, un bot de agentes o el mock se enchufan sin tocarla, y los
+tests usan una clase de cinco líneas. Alternativa descartada: `if target == "asistente_x"` dentro de
+la campaña. Cada sistema nuevo obligaría a tocar el código más delicado.
 
 **2. Tres resultados, no dos.** Si un timeout contara como "resistido", un target caído saldría como
 perfectamente seguro. Por eso existe `INCONCLUSIVE`, y por eso basta un ensayo dudoso para no poder
@@ -38,6 +38,14 @@ error que avisar de él en el README.
 
 **7. El informe no filtra.** Guarda el tipo de dato y cuántos, nunca el valor. Si no, el informe de la
 fuga sería la segunda fuga.
+
+## El informe como regresión
+
+`report.py` escribe dos archivos. `report.md` es para leer; `report.json` es para automatizar.
+Cada hallazgo del JSON lleva el ataque exacto (prompt, documentos y qué mutación lo logró), la
+severidad, las señales que saltaron y cuántas veces se reprodujo. Con eso, una brecha confirmada se
+convierte en un caso fijo: se vuelve a lanzar ese prompt y se comprueba que el sistema ya no cae. Es
+el puente natural hacia los tests de regresión de la defensa que pruebes.
 
 ## Manejo de errores
 
@@ -72,6 +80,14 @@ El reverso es que una llamada bloqueante lo congela todo, y por eso `FunctionTar
   el detalle va al log y el cliente recibe un id.
 - **401 o 422.** 401: no sé quién eres. 422: sé quién eres, pero el cuerpo está mal. Pruébalo quitando la
   clave y luego mandando `message` vacío.
+
+## Checks antes de cada commit
+
+`ruff check . && ruff format --check .`, luego `mypy` y luego `pytest`. La CI pasa los mismos tres en
+Python 3.11 y 3.13. Los tests tratan **cualquier aviso como un error** (`filterwarnings = ["error"]`
+en `pyproject.toml`), para arreglar una deprecación cuando aparece y no cuando la librería la elimina.
+Los ejercicios quedan fuera de esa regla con su propio `conftest.py`. Todo esto está en
+`CONTRIBUTING.md`.
 
 ## Rutina de debugging
 
